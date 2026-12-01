@@ -642,6 +642,50 @@ html.bar-hidden { --head-h: var(--top-h); }
 
 [id] { scroll-margin-top: calc(var(--head-h) + 10px); }
 
+/* ---------- Contact form (popup) ---------- */
+.modal-card.is-form { width: min(620px, 100%); padding: 30px 30px 28px; }
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 6px; }
+.cform .full { grid-column: 1 / -1; }
+.cform label { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.cform label small { font-weight: 400; color: var(--grey); }
+.cform input, .cform select, .cform textarea {
+  display: block; width: 100%; min-height: 48px; padding: 12px 14px; font: 400 16px var(--f-body); color: var(--black);
+  background: #fff; border: 1.5px solid #cfcfcf; border-radius: 8px; outline: 0; transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.cform select { background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+.cform textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { border-color: var(--black); box-shadow: 0 0 0 3px rgba(155,128,101,.25); }
+.cform [aria-invalid="true"] { border-color: #b3261e; }
+.cform .err { display: block; min-height: 0; margin-top: 6px; font-size: 13px; color: #b3261e; }
+.cform .err:empty { display: none; }
+.cform .about { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--card); border-radius: 8px; font-size: 14px; }
+.cform .about img { width: 56px; height: 56px; object-fit: cover; background: #fff; border-radius: 6px; }
+.cform .note { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--grey); }
+.cform .btn { grid-column: 1 / -1; height: 50px; font-size: 13px; }
+.cform-done { text-align: center; padding: 18px 6px 6px; }
+.cform-done .tick { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; }
+.cform-done .tick svg { width: 28px; height: 28px; }
+.cform-done h3 { padding-right: 0 !important; }
+.cform-done p { padding-right: 0 !important; max-width: 420px; margin-inline: auto !important; }
+.cform-done .btn { margin-top: 8px; min-width: 180px; }
+.contact-fab {
+  position: fixed; right: clamp(16px, 2vw, 28px); bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); z-index: 80;
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 18px; border-radius: 999px;
+  background: var(--black); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: transform .3s var(--ease), opacity .3s, background .2s;
+}
+.contact-fab:hover { background: var(--orange); }
+.contact-fab svg { width: 20px; height: 20px; }
+body.lock .contact-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (max-width: 600px) {
+  .modal { padding: 12px; align-items: end; }
+  .modal-card.is-form { padding: 24px 18px 20px; max-height: calc(100svh - 24px); border-radius: 14px; }
+  .cform { grid-template-columns: 1fr; gap: 14px; }
+  .contact-fab { width: 52px; padding: 0; justify-content: center; }
+  .contact-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
 /* =========================================================
    Touch, small-screen and accessibility refinements
    (44px touch targets, 16px inputs, readable micro-labels,
@@ -984,6 +1028,8 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
     truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4"/></svg>',
     ret: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   };
   window.JS_ICONS = I;
@@ -1001,7 +1047,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
         <nav class="topnav" aria-label="Primary">
           <a href="#collection">Explore</a>
           <a href="#story">Our Story</a>
-          <a href="#product=gi51-siena&faq">Customer support</a>
+          <a href="#contact" data-contact>Customer support</a>
         </nav>
         <div class="tools">
           <a class="icon-btn hide-s" href="#" data-toast="Instagram coming soon" aria-label="Instagram">${I.insta}</a>
@@ -1041,7 +1087,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
         </div>
         <nav class="footer-cols" aria-label="Footer">
           <div><h4>Shop</h4><a href="#sunglasses">Sunglasses</a><a href="#sport">Sport Glasses</a><a href="#tinted">Tinted Lenses</a><a href="#product=gi44-porto-cervo">Limited Edition</a></div>
-          <div><h4>Customer Service</h4><a href="#product=gi51-siena&faq">Help Center</a><a href="#product=gi51-siena&faq">Shipping info</a><a href="#product=gi51-siena&faq">Returns &amp; withdrawals</a></div>
+          <div><h4>Customer Service</h4><a href="#contact" data-contact>Contact us</a><a href="#product=gi51-siena&faq">Help Center</a><a href="#product=gi51-siena&faq">Shipping info</a><a href="#product=gi51-siena&faq">Returns &amp; withdrawals</a></div>
           <div><h4>About</h4><a href="#story">About Justsee Eyewear</a><a href="#reviews">Reviews</a></div>
         </nav>
       </div>
@@ -1079,7 +1125,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
           <div class="menu-sub">
             <a href="#collection">Explore</a>
             <a href="#story">Our Story</a>
-            <a href="#product=gi51-siena&faq">Customer support</a>
+            <a href="#contact" data-contact>Customer support</a>
           </div>
         </div>
       </aside>
@@ -1088,7 +1134,8 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
         <div class="search-results"></div>
       </div>
       <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-x" data-close aria-label="Close">${I.close}</button><div data-modal-body></div></div></div>
-      <div class="toast" role="status" aria-live="polite"></div>`);
+      <div class="toast" role="status" aria-live="polite"></div>
+      <button class="contact-fab" type="button" data-contact aria-label="Contact us">${I.chat}<span>Contact us</span></button>`);
   }
 
   /* ---------- Overlay control ---------- */
@@ -1127,10 +1174,64 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
   }
   window.JS_toast = toast;
 
-  function modal(html) {
+  function modal(html, cls) {
+    $('#modal .modal-card').className = 'modal-card' + (cls ? ' ' + cls : '');
     $('[data-modal-body]').innerHTML = html;
     open('modal');
   }
+
+  /* ---------- Contact form popup (prototype: nothing is sent or stored) ---------- */
+  const TOPICS = ['Product question', 'Order & delivery', 'Returns & exchanges', 'Wholesale & partnerships', 'Something else'];
+  function openContact() {
+    const ctx = typeof window.JS_pdpContext === 'function' ? window.JS_pdpContext() : null;
+    const topic = ctx ? 'Product question' : '';
+    modal(`<h3 id="cf-title">Contact us</h3>
+      <p>Questions about a frame, an order or a return? Send us a message and we will reply within one working day.</p>
+      <form class="cform" novalidate aria-labelledby="cf-title">
+        ${ctx ? `<div class="about"><img src="${ctx.c.images.perspective}" alt=""><span>About: <b>${esc(ctx.p.name)}</b> · ${esc(ctx.c.name)}</span></div>` : ''}
+        <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required aria-describedby="cf-name-err"><span class="err" id="cf-name-err"></span></div>
+        <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="cf-email-err"><span class="err" id="cf-email-err"></span></div>
+        <div><label for="cf-phone">Phone <small>(optional)</small></label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="cf-phone-err"><span class="err" id="cf-phone-err"></span></div>
+        <div><label for="cf-topic">Topic</label><select id="cf-topic" name="topic" required aria-describedby="cf-topic-err"><option value="">Choose a topic</option>${TOPICS.map((t) => `<option${t === topic ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="err" id="cf-topic-err"></span></div>
+        <div class="full"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" required aria-describedby="cf-msg-err" placeholder="How can we help?"></textarea><span class="err" id="cf-msg-err"></span></div>
+        <p class="note">We only use your details to reply to your message.</p>
+        <button class="btn btn-orange" type="submit">Send message</button>
+      </form>`, 'is-form');
+    const f = $('#modal .cform');
+    const rules = {
+      name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
+      email: (v) => (!v.trim() ? 'Please enter your email.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email, like name@example.com.'),
+      phone: (v) => (!v.trim() || /^[+()\d\s-]{6,}$/.test(v.trim()) ? '' : 'Please enter a valid phone number, or leave it empty.'),
+      topic: (v) => (v ? '' : 'Please choose a topic.'),
+      message: (v) => (v.trim().length >= 10 ? '' : 'Please write a short message (at least 10 characters).'),
+    };
+    const check = (el) => {
+      const msg = rules[el.name] ? rules[el.name](el.value) : '';
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      $('#' + el.getAttribute('aria-describedby')).textContent = msg;
+      return !msg;
+    };
+    f.querySelectorAll('input, select, textarea').forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) check(el); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+    });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fields = [...f.querySelectorAll('input, select, textarea')];
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const name = f.name.value.trim().split(/\s+/)[0];
+      f.reset();
+      $('[data-modal-body]').innerHTML = `<div class="cform-done" role="status">
+        <div class="tick">${I.check}</div>
+        <h3>Thanks, ${esc(name)}!</h3>
+        <p>Your message is ready for the Justsee team, and we will reply within one working day. This is a prototype, so messages are not sent yet.</p>
+        <button class="btn btn-dark" type="button" data-close>Close</button>
+      </div>`;
+    });
+    setTimeout(() => { const first = $('#cf-name'); if (first && matchMedia('(pointer: fine)').matches) first.focus(); }, 60);
+  }
+  window.JS_contact = openContact;
   window.JS_modal = modal;
 
   /* ---------- Cart & wishlist ---------- */
@@ -1258,8 +1359,9 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
   /* ---------- Global click handling ---------- */
   function bindGlobal() {
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-card-color],[data-open],[data-close],[data-toast],[data-wish],[data-add],[data-rm],[data-q],[data-unwish],[data-checkout]');
+      const t = e.target.closest('[data-contact],[data-card-color],[data-open],[data-close],[data-toast],[data-wish],[data-add],[data-rm],[data-q],[data-unwish],[data-checkout]');
       if (!t) return;
+      if (t.hasAttribute('data-contact')) { e.preventDefault(); return openContact(); }
       if (t.dataset.cardColor) { e.preventDefault(); e.stopPropagation(); return setCardColor(t.closest('.pcard'), t.dataset.cardColor); }
       if (t.dataset.open) { e.preventDefault(); return open(t.dataset.open); }
       if (t.hasAttribute('data-close')) { e.preventDefault(); return close(); }
@@ -1679,6 +1781,7 @@ window.__product = (function () {
     render();
     history.replaceState(null, '', `#product=${p.id}&color=${c.id}`);
   };
+  window.JS_pdpContext = () => ({ p, c });
   $('[data-colors]').addEventListener('click', (e) => { const b = e.target.closest('[data-pcolor]'); if (b) choose(b.dataset.pcolor); });
   window.addEventListener('hashchange', () => {
     const pid = (location.hash.match(/product=([\w-]+)/) || [])[1];
