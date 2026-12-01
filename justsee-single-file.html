@@ -189,11 +189,11 @@ body.lock { overflow: hidden; }
   white-space: nowrap;
 }
 .btn-dark { background: var(--black); color: #fff; }
-.btn-dark:hover { background: #333; }
+.btn-dark:hover { background: var(--orange); color: var(--on-orange); }
 .btn-light { background: #fff; color: var(--black); }
 .btn-light:hover { background: #e9e9e9; }
 .btn-line { border: 1.5px solid var(--black); color: var(--black); height: 48px; min-width: 168px; }
-.btn-line:hover { background: var(--black); color: #fff; }
+.btn-line:hover { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
 .btn-line-white { border: 1.5px solid rgba(255,255,255,.85); color: #fff; }
 .btn-line-white:hover { background: #fff; color: var(--navy); }
 .btn-orange { background: var(--orange); color: var(--on-orange); }
@@ -354,6 +354,7 @@ body.lock { overflow: hidden; }
 .track::-webkit-scrollbar { display: none; }
 .track > * { scroll-snap-align: start; }
 .shelf .cta { text-align: center; margin-top: 44px; }
+.shelf .cta .btn { height: 48px; min-width: 168px; }
 
 .pcard { position: relative; display: flex; flex-direction: column; background: var(--card); aspect-ratio: 438 / 436; padding: 26px 28px 30px; overflow: hidden; }
 .pcard-code { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #8a8a8a; text-transform: uppercase; }
@@ -625,7 +626,7 @@ body.lock { overflow: hidden; }
         <div class="hero-copy">
           <h1>Justsee<br>Eyewear Collection</h1>
           <p>Built on clarity, comfort and personal style</p>
-          <a class="btn btn-light" href="#collection">Explore the collection</a>
+          <a class="btn btn-orange" href="#collection">Explore the collection</a>
         </div>
       </div>
     </section>
@@ -644,7 +645,7 @@ body.lock { overflow: hidden; }
       <div class="countdown-copy">
         <div class="eyebrow">Countdown is on</div>
         <h3>Grab them today!</h3>
-        <a class="btn btn-line-white" href="#product=gi44-porto-cervo-fusion-olive">Pre-order now</a>
+        <a class="btn btn-orange" href="#product=gi44-porto-cervo-fusion-olive">Pre-order now</a>
       </div>
       <div class="timer" aria-live="off">
         <div><b data-t="d">43</b><small>Days</small></div>
@@ -1127,7 +1128,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
       return `<div class="line-item">
         <a href="#product=${p.id}"><img src="${p.images.perspective}" alt=""></a>
         <div><h4>${esc(p.name)}</h4><small>${money(p.price)}</small></div>
-        <div style="text-align:right"><button class="btn btn-dark btn-sm" data-add="${p.id}">Add</button><br><button class="remove" data-unwish="${p.id}">Remove</button></div>
+        <div style="text-align:right"><button class="btn btn-orange btn-sm" data-add="${p.id}">Add</button><br><button class="remove" data-unwish="${p.id}">Remove</button></div>
       </div>`;
     }).join('') : '<p class="empty">No saved frames yet. Tap the heart on any frame to save it.</p>';
   }
@@ -1346,7 +1347,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
         <div class="arrows"><button aria-label="Previous">${I.left}</button><button aria-label="Next">${I.right}</button></div>
       </div>
       <div class="track">${list.map((p) => JS_card(p)).join('')}</div>
-      <div class="cta"><a class="btn btn-line" href="#collection">Explore</a></div>`;
+      <div class="cta"><a class="btn btn-orange" href="#collection">Explore</a></div>`;
   };
 
   /* ---------- Pause off-screen videos ---------- */
