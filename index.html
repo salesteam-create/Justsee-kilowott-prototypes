@@ -207,6 +207,12 @@ body.lock { overflow: hidden; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 60; }
+/* category bar slides up behind the top bar on scroll down, back on scroll up */
+.site-header .topbar { position: relative; z-index: 2; }
+.site-header .catbar { position: relative; z-index: 1; transition: transform .4s var(--ease); }
+html.bar-hidden .site-header .catbar { transform: translateY(-100%); }
+html.bar-hidden { --head-h: var(--top-h); }
+.hero-stage, .split-sticky, .buy-inner { transition: top .4s var(--ease), height .4s var(--ease); }
 .topbar {
   height: var(--top-h); background: #fff; display: grid;
   grid-template-columns: 1fr auto 1fr; align-items: center; padding-inline: var(--gutter);
@@ -1359,6 +1365,22 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
     $$('video[autoplay]').forEach((v) => io.observe(v));
   }
 
+  /* ---------- Category bar: hide on scroll down, show on scroll up ---------- */
+  function initAutoHideBar() {
+    const root = document.documentElement;
+    let lastY = scrollY, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = scrollY, dy = y - lastY;
+      if (document.body.classList.contains('lock')) { lastY = y; return; }
+      if (y < 140) { root.classList.remove('bar-hidden'); lastY = y; return; }
+      if (Math.abs(dy) < 6) return;
+      root.classList.toggle('bar-hidden', dy > 0);
+      lastY = y;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+
   /* ---------- Boot ---------- */
   window.JS_boot = function (pageInit) {
     renderChrome();
@@ -1372,6 +1394,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
     initStacks();
     initParallax();
     initVideos();
+    initAutoHideBar();
     // hash links to sections offset for sticky header
     if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); t && t.scrollIntoView(); }, 150);
   };
