@@ -286,6 +286,7 @@ html.bar-hidden { --head-h: var(--top-h); }
 .search-row > svg { flex: none; width: clamp(20px, 2vw, 28px); height: clamp(20px, 2vw, 28px); }
 .search-row .close-x { flex: none; }
 .search-row input::placeholder { color: #9a9a9a; }
+.search-row input { -webkit-appearance: none; appearance: none; border-radius: 0; padding: 0; min-height: 44px; }
 .search-row input::-webkit-search-cancel-button, .search-row input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .search-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--black); font-size: clamp(22px, 2.4vw, 36px); font-family: var(--f-head); }
 .search-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; margin-top: 22px; max-height: 60vh; max-height: 60svh; overflow: auto; overscroll-behavior: contain; }
@@ -516,7 +517,7 @@ html.bar-hidden { --head-h: var(--top-h); }
 /* =========================================================
    Product page
    ========================================================= */
-.pdp { display: grid; grid-template-columns: 994fr 926fr; }
+.pdp { display: grid; grid-template-columns: minmax(0, 994fr) minmax(0, 926fr); }
 .gallery { display: grid; gap: 20px; position: relative; }
 .gallery figure { margin: 0; background: var(--card); aspect-ratio: 994 / 910; overflow: hidden; position: relative; }
 .gallery figure img, .gallery figure video { width: 100%; height: 100%; object-fit: cover; }
@@ -554,8 +555,9 @@ html.bar-hidden { --head-h: var(--top-h); }
 .perks svg { width: 16px; height: 16px; flex: none; }
 .other { padding-top: 16px; }
 .other > span { font-size: 15px; }
-.other-card { margin-top: 10px; display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 22px; border: 1px solid var(--line); background: #f7f7f7; padding: 4px 14px 4px 4px; position: relative; }
-.other-card img { width: 100%; aspect-ratio: 190 / 150; object-fit: contain; background: #fff; }
+.other-card { margin-top: 10px; display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 22px; border: 1px solid var(--line); background: #f7f7f7; padding: 0 14px 0 0; position: relative; overflow: hidden; }
+.other-card > a:first-child { display: block; align-self: stretch; background: var(--card); }
+.other-card img { display: block; width: 100%; height: 100%; min-height: 150px; aspect-ratio: 190 / 150; object-fit: cover; object-position: center; background: var(--card); }
 .other-card h4 { margin: 0 0 4px; font: 500 22px var(--f-body); }
 .other-card a.link { font-size: 14px; text-decoration: underline; font-weight: 500; }
 .other-card .bag { position: static; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc; display: inline-flex; align-items: center; justify-content: center; background: #fff; }
@@ -600,13 +602,13 @@ html.bar-hidden { --head-h: var(--top-h); }
   .split-media { max-height: none; }
   .stack > .pin { position: relative !important; top: auto !important; }
   .split-right { grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); }
-  .banner { grid-template-columns: 1fr; }
+  .banner { grid-template-columns: minmax(0, 1fr); }
   .banner-img { aspect-ratio: 4 / 3.4; }
-  .clarity-grid { grid-template-columns: 1fr; }
+  .clarity-grid { grid-template-columns: minmax(0, 1fr); }
   .clarity-copy { padding: 34px var(--gutter) 0; }
-  .footer-top { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); }
   .footer-cols { flex-wrap: wrap; gap: 30px 50px; padding-top: 0; }
-  .pdp { grid-template-columns: 1fr; }
+  .pdp { grid-template-columns: minmax(0, 1fr); }
   .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; scrollbar-width: none; }
   .gallery::-webkit-scrollbar { display: none; }
   .gallery figure { flex: 0 0 88%; scroll-snap-align: center; }
@@ -627,7 +629,8 @@ html.bar-hidden { --head-h: var(--top-h); }
   .timer b { font-size: 30px; }
   .buy-row { grid-template-columns: 110px 1fr; }
   .buy-tools .btn { min-width: 0; flex: 1; }
-  .other-card { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; }
+  .other-card { grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; }
+  .other-card img { min-height: 96px; }
   .other-card h4 { font-size: 17px; }
   .tryon-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -959,7 +962,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
   /* ---------- Icons ---------- */
   const I = {
     insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9-9.1C1.7 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.5 3.2 4.2 6.4C19 15.6 12 20 12 20z"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg>',
     cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2.2l2.2 11.2h10.8L20.5 8H6.4"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
@@ -1081,7 +1084,7 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
         </div>
       </aside>
       <div class="search-panel" id="search" role="dialog" aria-label="Search">
-        <div class="search-row">${I.search}<input type="search" placeholder="Search frames, lenses, colours…" aria-label="Search products"><button class="close-x" data-close aria-label="Close">${I.close}</button></div>
+        <div class="search-row">${I.search}<input type="search" placeholder="Search frames…" aria-label="Search products"><button class="close-x" data-close aria-label="Close">${I.close}</button></div>
         <div class="search-results"></div>
       </div>
       <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-x" data-close aria-label="Close">${I.close}</button><div data-modal-body></div></div></div>
@@ -1098,7 +1101,12 @@ window.__ASSETS = {"assets/brand/cat-female-lifestyle.webp":["image/webp","UklGR
     $('.scrim').classList.add('on');
     document.body.classList.add('lock');
     openId = id;
-    if (id === 'search') setTimeout(() => $('#search input').focus(), 200);
+    if (id === 'search') {
+      // focus inside the tap so iOS opens the keyboard; retry once the panel has slid in
+      const si = $('#search input');
+      try { si.focus({ preventScroll: true }); } catch (e) { si.focus(); }
+      setTimeout(() => { if (document.activeElement !== si) si.focus(); }, 320);
+    }
   }
   function close() {
     $$('.drawer.on, .search-panel.on, .modal.on').forEach((e) => e.classList.remove('on'));
